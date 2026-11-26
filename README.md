@@ -6,6 +6,19 @@ It has been tested with Gentoo (OpenRC), Void Linux and Alpine.
 
 See [ilobilix/ilobilix](https://github.com/ilobilix/ilobilix) for more information and instructions on building and running the OS.
 
+## Building
+
+The kernel is built with [xmake](https://xmake.io) and needs clang, lld, llvm and git:
+
+```sh
+xmake -y                             # fetch dependencies and build for x86_64
+xmake f -a aarch64 && xmake -y       # build for aarch64
+xmake f -m release --lto=y && xmake  # optimised build with lto
+xmake install -o <directory>         # install the kernel and its modules
+```
+
+The kernel and its modules are in `build/ilobilix/<arch>/<mode>`. See [docs/building.md](docs/building.md) for all options, how to add modules and dependencies, and how the build works.
+
 ## License: [EUPL v1.2](LICENSE)
 
 ## Some Features

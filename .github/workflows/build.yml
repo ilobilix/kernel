@@ -15,19 +15,21 @@ jobs:
         ilobilix_arch: [x86_64, aarch64]
       fail-fast: false
 
+    env:
+      # the container runs as root
+      XMAKE_ROOT: y
+
     steps:
       - name: Update and install dependencies
         run: |
           pacman --noconfirm -Syu
-          pacman --needed --noconfirm -S base-devel clang lld llvm cmake ninja xorriso git
+          pacman --needed --noconfirm -S base-devel clang lld llvm xmake git
 
       - name: Checkout repository
         uses: actions/checkout@v6
-        with:
-          submodules: 'true'
 
-      - name: Setup build directory
-        run: cmake -S . -B build -DILOBILIX_ARCH=${{ matrix.ilobilix_arch }} -DILOBILIX_SYSCALL_LOG=ON -DILOBILIX_UBSAN=ON -DILOBILIX_LIMINE_MP=OFF
+      - name: Configure and fetch dependencies
+        run: xmake config --yes --arch=${{ matrix.ilobilix_arch }} --ubsan=y --limine_mp=n
 
       - name: Build the kernel
-        run: cmake --build build
+        run: xmake build
