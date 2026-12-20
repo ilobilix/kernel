@@ -2,9 +2,10 @@
 
 export module lib:string;
 
-import :types;
 import fmt;
 import std;
+
+import :types;
 
 export namespace lib
 {
@@ -12,18 +13,10 @@ export namespace lib
     {
         std::string str;
 
-        static std::optional<std::string> get(
-            const char __user *ustr, std::size_t max_length = 4096
-        );
+        static std::optional<std::string> get(const char __user *ustr, std::size_t max_len = 4096);
 
         explicit user_string(const char __user *ustr)
-        {
-            auto ret = get(ustr);
-            if (ret.has_value())
-                str = std::move(*ret);
-            else
-                str = "";
-        }
+            : str { std::move(get(ustr).value_or("")) } { }
     };
 
     template<std::size_t Len>
@@ -69,6 +62,26 @@ export namespace lib
             return std::string_view { value, size() };
         }
     };
+
+    template<typename ...Args>
+    struct basic_fmt_string_loc
+    {
+        fmt::format_string<Args...> fmt;
+        std::source_location location;
+
+        template<typename Str>
+            requires (
+                !std::same_as<std::remove_cvref_t<Str>, std::nullptr_t>
+                && std::convertible_to<const Str &, std::string_view>
+            )
+        consteval basic_fmt_string_loc(
+            const Str &fmt,
+            std::source_location location = std::source_location::current()
+        ) : fmt { fmt }, location { location } { }
+    };
+
+    template<typename ...Args>
+    using fmt_string_loc = std::type_identity_t<basic_fmt_string_loc<Args...>>;
 
     template<auto Fmt, auto ...Args>
     consteval auto consteval_format()

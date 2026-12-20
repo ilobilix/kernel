@@ -2,9 +2,9 @@
 
 export module lib:spinlock;
 
-import :bug_on;
-
 import std;
+
+import :bug_on;
 
 namespace lib
 {

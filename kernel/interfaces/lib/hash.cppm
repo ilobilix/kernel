@@ -1,8 +1,10 @@
 // Copyright (C) 2024-2026  ilobilo
 
 export module lib:hash;
-import :math;
+
 import std;
+
+import :math;
 
 export namespace lib::hash
 {

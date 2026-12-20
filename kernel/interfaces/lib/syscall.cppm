@@ -2,13 +2,14 @@
 
 export module lib:syscall;
 
+import system.cpu.regs;
+import magic_enum;
+import std;
+
 import :errno;
 import :log;
 import :types;
 import :string;
-import system.cpu.regs;
-import magic_enum;
-import std;
 
 namespace lib::syscall
 {

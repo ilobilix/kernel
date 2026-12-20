@@ -2,10 +2,11 @@
 
 export module lib:ringbuffer;
 
+import std;
+
 import :memory;
 import :math;
 import :bug_on;
-import std;
 
 export namespace lib
 {

@@ -2,10 +2,11 @@
 
 export module lib:buffer;
 
+import std;
+
 import :bug_on;
 import :math;
 import :user;
-import std;
 
 export namespace lib
 {

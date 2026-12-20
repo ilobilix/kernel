@@ -2,9 +2,10 @@
 
 export module lib:stat;
 
+import std;
+
 import :types;
 import :time;
-import std;
 
 export
 {

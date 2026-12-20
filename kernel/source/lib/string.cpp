@@ -7,13 +7,13 @@ import std;
 
 namespace lib
 {
-    std::optional<std::string> user_string::get(const char __user *ustr, std::size_t max_length)
+    std::optional<std::string> user_string::get(const char __user *ustr, std::size_t max_len)
     {
         if (ustr == nullptr)
             return std::nullopt;
 
-        const auto length = strnlen_user(ustr, max_length);
-        if (length < 0 || static_cast<std::size_t>(length) == max_length)
+        const auto length = strnlen_user(ustr, max_len);
+        if (length < 0 || static_cast<std::size_t>(length) == max_len)
             return std::nullopt;
 
         std::string ret(static_cast<std::size_t>(length), '\0');

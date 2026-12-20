@@ -2,11 +2,12 @@
 
 export module lib:log;
 
+import fmt;
+import std;
+
 import :spinlock;
 import :barrier;
 import :math;
-import fmt;
-import std;
 
 namespace lib::log
 {

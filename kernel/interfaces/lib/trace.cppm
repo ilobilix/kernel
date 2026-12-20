@@ -2,8 +2,9 @@
 
 export module lib:trace;
 
-import :log;
 import std;
+
+import :log;
 
 export namespace lib
 {

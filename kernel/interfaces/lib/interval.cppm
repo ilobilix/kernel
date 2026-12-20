@@ -2,9 +2,10 @@
 
 export module lib:interval;
 
+import std;
+
 import :rbtree;
 import :bug_on;
-import std;
 
 export namespace lib
 {

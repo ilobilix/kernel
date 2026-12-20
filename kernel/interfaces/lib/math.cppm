@@ -1,6 +1,7 @@
 // Copyright (C) 2024-2026  ilobilo
 
 export module lib:math;
+
 import std;
 
 namespace lib

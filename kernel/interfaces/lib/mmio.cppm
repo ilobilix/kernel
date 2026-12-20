@@ -2,8 +2,9 @@
 
 export module lib:mmio;
 
-import :types;
 import std;
+
+import :types;
 
 extern "C++" namespace lib::mmio
 {

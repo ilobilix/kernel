@@ -2,9 +2,10 @@
 
 export module lib:time;
 
+import std;
+
 import :math;
 import :types;
-import std;
 
 namespace
 {

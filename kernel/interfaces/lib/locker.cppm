@@ -2,8 +2,9 @@
 
 export module lib:locker;
 
-import :bug_on;
 import std;
+
+import :bug_on;
 
 namespace lib::detail
 {

@@ -2,10 +2,11 @@
 
 export module lib:user;
 
+import std;
+
 import :bug_on;
 import :types;
 import :error;
-import std;
 
 namespace lib::impl
 {

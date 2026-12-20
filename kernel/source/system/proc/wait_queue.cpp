@@ -216,9 +216,9 @@ namespace sched
         auto type = entry->type;
         entry->linked.store(false, std::memory_order_release);
 
-        if (std::holds_alternative<thread_base_t *>(type))
+        if (auto *const thread = std::get_if<thread_base_t *>(&type))
         {
-            wake_up(static_cast<thread_t *>(std::get<thread_base_t *>(type)), false);
+            wake_up(static_cast<thread_t *>(*thread), false);
             lock.unlock();
             return;
         }
@@ -254,8 +254,8 @@ namespace sched
                 auto type = entry->type;
                 entry->linked.store(false, std::memory_order_release);
 
-                if (std::holds_alternative<thread_base_t *>(type))
-                    wake_up(static_cast<thread_t *>(std::get<thread_base_t *>(type)), false);
+                if (auto *const thread = std::get_if<thread_base_t *>(&type))
+                    wake_up(static_cast<thread_t *>(*thread), false);
                 else
                     callbacks.push_back(std::move(type));
             }

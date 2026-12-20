@@ -2,9 +2,10 @@
 
 export module lib:bitmap;
 
+import std;
+
 import :bug_on;
 import :math;
-import std;
 
 export namespace lib
 {

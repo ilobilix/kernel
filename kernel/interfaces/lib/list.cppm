@@ -2,8 +2,9 @@
 
 export module lib:list;
 
-import :bug_on;
 import std;
+
+import :bug_on;
 
 export namespace lib
 {

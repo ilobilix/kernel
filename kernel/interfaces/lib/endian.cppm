@@ -1,6 +1,7 @@
 // Copyright (C) 2024-2026  ilobilo
 
 export module lib:endian;
+
 import std;
 
 export namespace lib

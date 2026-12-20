@@ -2,32 +2,27 @@
 
 export module lib:bug_on;
 
-import :panic;
-import :types;
 import std;
+
+import :unused;
+import :panic;
+
 namespace lib
 {
-    constexpr comptime_string bug_on_message { "BUG BUG BUG!!!!!" };
+    constexpr std::string_view def_bug_on_msg { "BUG BUG BUG!!!!!" };
 } // namespace lib
 
 export namespace lib
 {
+    template<typename ...Args>
+    [[gnu::always_inline]] inline constexpr void bug_on(
+        bool cond, fmt_string_loc<Args...> fmt = def_bug_on_msg, Args &&...args
+    )
+    {
 #if ILOBILIX_DEBUG
-    template<typename ...Args>
-    struct bug_on : panic_base<bug_on_message, false, Args...>
-    {
-        using panic_base<bug_on_message, false, Args...>::panic_base;
-    };
+        panic_if(cond, nullptr, std::move(fmt), std::forward<Args>(args)...);
 #else
-    template<typename ...Args>
-    struct bug_on
-    {
-        constexpr bug_on(auto &&...) { }
-    };
+        unused(cond, std::move(fmt), std::forward<Args>(args)...);
 #endif
-
-    template<typename ...Args>
-    bug_on(bool) -> bug_on<Args...>;
-    template<typename ...Args>
-    bug_on(bool, std::string_view, Args &&...) -> bug_on<Args...>;
+    }
 } // export namespace lib

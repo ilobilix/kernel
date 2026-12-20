@@ -2,8 +2,9 @@
 
 export module lib:ranged;
 
-import :panic;
 import std;
+
+import :panic;
 
 export namespace lib
 {

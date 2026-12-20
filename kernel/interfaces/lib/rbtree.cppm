@@ -2,8 +2,9 @@
 
 export module lib:rbtree;
 
-import :bug_on;
 import std;
+
+import :bug_on;
 
 namespace lib
 {

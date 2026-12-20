@@ -2,11 +2,12 @@
 
 export module lib:initgraph;
 
+import std;
+
 import :log;
 import :intrusive_list;
 import :bug_on;
 import :panic;
-import std;
 
 // this code is yoinked from managarm
 

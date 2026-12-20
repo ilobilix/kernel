@@ -2,9 +2,10 @@
 
 export module lib:intrusive_ptr;
 
+import std;
+
 import :bug_on;
 import :types;
-import std;
 
 export namespace lib
 {

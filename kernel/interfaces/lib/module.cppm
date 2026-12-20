@@ -6,9 +6,10 @@ module;
 
 export module lib:mod;
 
-import :string;
 import fmt;
 import std;
+
+import :string;
 
 export namespace mod
 {
