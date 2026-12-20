@@ -1,0 +1,16 @@
+{
+    "version": 1,
+    "revision": 0,
+    "modules": [
+        {
+            "logical-name": "std",
+            "source-path": "@LIBSTDCXX_HEADERS_STD_CC@",
+            "is-std-library": true
+        },
+        {
+            "logical-name": "std.compat",
+            "source-path": "@LIBSTDCXX_HEADERS_COMPAT_CC@",
+            "is-std-library": true
+        }
+    ]
+}

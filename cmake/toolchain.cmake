@@ -206,15 +206,23 @@ string(JOIN " " _SHARED_LINKER_FLAGS_STR ${_SHARED_LINKER_FLAGS})
 set(CMAKE_EXE_LINKER_FLAGS "${_EXE_LINKER_FLAGS_STR}")
 set(CMAKE_SHARED_LINKER_FLAGS "${_SHARED_LINKER_FLAGS_STR}")
 
-include_directories(
-    ${CMAKE_SOURCE_DIR}/kernel/include
-    ${CMAKE_SOURCE_DIR}/kernel/include/std
-    ${CMAKE_SOURCE_DIR}/kernel/include/std/stubs
-    ${CMAKE_SOURCE_DIR}/kernel/include/libc
-    ${CMAKE_SOURCE_DIR}/kernel/include/kernel
-    ${CMAKE_SOURCE_DIR}/kernel/include/kernel/uacpi
-    ${CMAKE_BINARY_DIR}/generated
+set(_ILOBILIX_INCLUDE_DIRS
+    "${CMAKE_SOURCE_DIR}/kernel/include"
+    "${CMAKE_SOURCE_DIR}/kernel/include/std"
+    "${CMAKE_SOURCE_DIR}/kernel/include/std/stubs"
+    "${CMAKE_SOURCE_DIR}/kernel/include/libc"
+    "${CMAKE_SOURCE_DIR}/kernel/include/kernel"
+    "${CMAKE_SOURCE_DIR}/kernel/include/kernel/uacpi"
+    "${CMAKE_BINARY_DIR}/generated"
 )
+
+include_directories(${_ILOBILIX_INCLUDE_DIRS})
+
+if(ILOBILIX_AUTO_STD_MODULES)
+    foreach(_inc IN LISTS _ILOBILIX_INCLUDE_DIRS)
+        add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-I${_inc}>")
+    endforeach()
+endif()
 
 function(ilobilix_append_flags LANGUAGES)
     foreach(_lang IN LISTS LANGUAGES)

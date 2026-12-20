@@ -1,8 +1,19 @@
 # Copyright (C) 2024-2025  ilobilo
 
 set(LIBSTDCXX_HEADERS_INCLUDES "${CMAKE_CURRENT_LIST_DIR}/libstdcxx-headers/include" CACHE PATH "")
-set(LIBSTDCXX_HEADERS_BASE_DIR "${CMAKE_CURRENT_LIST_DIR}/libstdcxx-headers/src")
+set(LIBSTDCXX_HEADERS_BASE_DIR "${CMAKE_CURRENT_LIST_DIR}/libstdcxx-headers/src" CACHE PATH "")
+
+set(LIBSTDCXX_HEADERS_STD_CC "${LIBSTDCXX_HEADERS_BASE_DIR}/std.cc")
+set(LIBSTDCXX_HEADERS_COMPAT_CC "${LIBSTDCXX_HEADERS_BASE_DIR}/std.compat.cc")
 set(LIBSTDCXX_HEADERS_MODULES
-    "${CMAKE_CURRENT_LIST_DIR}/libstdcxx-headers/src/std.cc"
-    "${CMAKE_CURRENT_LIST_DIR}/libstdcxx-headers/src/std.compat.cc"
+    "${LIBSTDCXX_HEADERS_STD_CC}"
+    "${LIBSTDCXX_HEADERS_COMPAT_CC}" CACHE INTERNAL ""
 )
+
+if(ILOBILIX_AUTO_STD_MODULES)
+    configure_file(
+        "${CMAKE_SOURCE_DIR}/cmake/libstdc++.modules.json.in"
+        "${CMAKE_CXX_STDLIB_MODULES_JSON}"
+        @ONLY
+    )
+endif()

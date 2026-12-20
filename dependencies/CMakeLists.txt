@@ -38,8 +38,16 @@ set(DEPENDENCY_INCLUDES "${_dependency_includes}" CACHE INTERNAL "")
 set(DEPENDENCY_SOURCES "${_dependency_sources}" CACHE INTERNAL "")
 
 include(${CMAKE_SOURCE_DIR}/cmake/deps-toolchain.cmake)
+
+if(ILOBILIX_AUTO_STD_MODULES)
+    foreach(_inc IN LISTS DEPENDENCY_INCLUDES)
+        add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-isystem${_inc}>")
+    endforeach()
+endif()
+
 add_library(kernel_deps STATIC ${DEPENDENCY_SOURCES})
 target_include_directories(kernel_deps PRIVATE ${DEPENDENCY_INCLUDES})
+
 # for lwip
 target_compile_options(kernel_deps PRIVATE
     -Wno-unused-but-set-variable

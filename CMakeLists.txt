@@ -1,6 +1,7 @@
 # Copyright (C) 2024-2026  ilobilo
 
 cmake_minimum_required(VERSION 3.28)
+
 project(ilobilix
     VERSION 0.0.1
     LANGUAGES CXX C ASM
@@ -16,7 +17,13 @@ set(CMAKE_COLOR_DIAGNOSTICS ON)
 
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_EXTENSIONS OFF)
-set(CMAKE_SCAN_FOR_MODULES)
+
+if(CMAKE_VERSION VERSION_GREATER_EQUAL "4.5")
+    set(ILOBILIX_AUTO_STD_MODULES ON)
+    set(CMAKE_CXX_STDLIB_MODULES_JSON "${CMAKE_BINARY_DIR}/libstdc++.modules.json")
+else()
+    set(ILOBILIX_AUTO_STD_MODULES OFF)
+endif()
 
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_EXTENSIONS ON)
@@ -27,9 +34,16 @@ set(INTERNAL_MODULE_OBJECTS)
 set(EXTERNAL_MODULE_TARGETS)
 set(EXTERNAL_MODULE_OBJECTS)
 
-add_subdirectory(dependencies/kallsyms)
-add_subdirectory(dependencies)
-add_subdirectory(kernel/interfaces)
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/dependencies/kallsyms")
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/dependencies")
+
+if(ILOBILIX_AUTO_STD_MODULES)
+    foreach(_inc IN LISTS DEPENDENCY_INCLUDES)
+        add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-isystem${_inc}>")
+    endforeach()
+endif()
+
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/kernel/interfaces")
 
 add_custom_target(
     generate_git_version
@@ -42,5 +56,5 @@ add_custom_target(
     BYPRODUCTS ${CMAKE_BINARY_DIR}/generated/version.h
 )
 
-add_subdirectory(modules)
-add_subdirectory(kernel/source)
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/modules")
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/kernel/source")
